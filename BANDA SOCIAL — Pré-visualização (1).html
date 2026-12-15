@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BANDA SOCIAL — Pré-visualização</title>
+<meta name="claude:search" content="Pré-visualização interativa da rede social BANDA SOCIAL, com tema espacial escuro em azul neon e roxo. Mostra feed, gostos, comentários, perfil, seguir e definições com dados de exemplo.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04061a;--panel:#0b1233;--panel2:#111b4a;--line:#1d2b6b;--blue:#3d7bff;--cyan:#38d6ff;--purple:#8b5cf6;--text:#e8ecff;--mut:#8f9bd0;--bad:#ff5d7a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.5 Sora,system-ui,sans-serif;color:var(--text);background:radial-gradient(900px 500px at 85% -10%,#1b2a8a55,transparent),radial-gradient(700px 500px at -10% 40%,#5b2bb555,transparent),var(--bg);min-height:100vh}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.shell{display:grid;grid-template-columns:230px minmax(0,640px);gap:24px;justify-content:center;padding:0 16px}
+.side{position:sticky;top:0;height:100vh;padding:24px 0;display:flex;flex-direction:column;gap:6px}
+.side a,.lnk.nav{display:flex;gap:12px;align-items:center;padding:11px 16px;border-radius:14px;color:var(--mut);background:none;border:0;cursor:pointer;text-align:left}
+.side a:hover,.side button:hover{background:var(--panel)}
+.side a.on{color:#fff;background:linear-gradient(90deg,var(--blue),var(--purple));box-shadow:0 0 22px #3d7bff66}
+.side i{font-style:normal;width:20px;text-align:center}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;margin:0 0 18px 8px}
+.logo svg{width:44px;height:44px;filter:drop-shadow(0 0 8px #3d7bff)}
+main{padding:20px 0 30px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+.search input{width:100%;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);margin-bottom:14px}
+input,textarea,.field{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;width:100%}
+textarea{resize:vertical;min-height:70px}
+.btn{background:linear-gradient(90deg,var(--blue),var(--purple));border:0;color:#fff;font-weight:600;padding:10px 20px;border-radius:999px;cursor:pointer;box-shadow:0 0 18px #3d7bff55}
+.btn.alt{background:none;border:1px solid var(--blue);box-shadow:none}.btn.sm{padding:6px 14px}.btn:disabled{opacity:.5}
+.lnk{background:none;border:0;color:var(--mut);cursor:pointer;margin-left:auto}.lnk:hover{color:var(--cyan)}
+.av{width:42px;height:42px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--blue),var(--purple));display:inline-grid;place-items:center;font-weight:800;flex:none;border:2px solid var(--blue)}
+.av.s{width:30px;height:30px;font-size:12px}.av.xl{width:104px;height:104px;font-size:38px;border:4px solid var(--bg)}
+.post header,.row{display:flex;gap:12px;align-items:center}.post header small,small{color:var(--mut);display:block}
+.post p{white-space:pre-wrap;word-break:break-word;margin:12px 0}
+.pimg{width:100%;max-height:520px;object-fit:cover;border-radius:14px}
+.post footer{display:flex;gap:8px;margin-top:10px}.post footer button{background:none;border:0;color:var(--mut);cursor:pointer;padding:6px 12px;border-radius:999px}
+.post footer button:hover{background:var(--panel2)}.post footer .liked{color:#ff5d9e}
+.cm{display:flex;gap:10px;margin:10px 0;font-size:14px}.cf{display:flex;gap:8px;margin-top:10px}
+.cover{height:190px;border-radius:20px;background:linear-gradient(120deg,#16257a,#5b2bb5) center/cover}
+.phead{margin:-52px 18px 0;display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}.phead .btn{margin-left:auto}
+.stats{display:flex;gap:18px;color:var(--mut)}.stats b{color:var(--text)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1;padding:9px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--mut)}.tabs .on{color:#fff;border-color:var(--blue);background:var(--panel2)}
+label{display:block;margin:12px 0 4px;color:var(--mut);font-size:13px}label.chk{display:flex;gap:10px;align-items:center;color:var(--text);font-size:15px}label.chk input{width:auto}
+.err{color:var(--bad);min-height:20px;margin:8px 0 0}
+.foot{margin-top:28px;text-align:center;color:var(--mut);font-size:12px;opacity:.75}
+.auth{max-width:420px;margin:6vh auto;padding:0 16px}.hero{text-align:center;max-width:560px;margin:10vh auto;padding:0 16px}
+.hero h1{font-size:clamp(34px,8vw,56px);margin:10px 0;letter-spacing:1px}.hero p{color:var(--mut)}.hero .row{justify-content:center;margin-top:24px}
+.hero svg{width:110px;filter:drop-shadow(0 0 18px #3d7bff)}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--blue);padding:10px 18px;border-radius:12px;display:none;z-index:9}
+@media(max-width:760px){.shell{grid-template-columns:1fr;padding:0 10px}
+.side{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;justify-content:space-around;background:#070d28ee;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px;z-index:5}
+.side .logo{display:none}.side a,.side button{flex-direction:column;gap:0;padding:6px 10px;font-size:11px}main{padding-bottom:90px}.cover{height:140px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+.demo{background:#1d2b6b88;border:1px solid var(--blue);border-radius:12px;padding:8px 14px;margin-bottom:14px;font-size:13px;color:var(--cyan)}
+</style></head><body><div id="app"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2500)};
+const av=(n,c='')=>`<span class="av ${c}">${n[0]}</span>`;
+const LOGO=`<svg viewBox="0 0 64 64" width="44" height="44"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38d6ff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><ellipse cx="32" cy="34" rx="29" ry="10" fill="none" stroke="url(#g)" stroke-width="3" transform="rotate(-22 32 34)"/><text x="32" y="46" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="40" fill="url(#g)">B</text></svg>`;
+const me='Moraes Costa';
+let view='landing',q='',following=false,priv=false;
+let posts=[
+ {id:1,u:'Ana Costa',h:'ana',t:'Luanda ao fim da tarde continua linda. A nossa cidade, o nosso orgulho!',ago:'2 h',likes:128,liked:false,cm:[['Manuel Silva','Concordo! A Marginal está um espetáculo.']]},
+ {id:2,u:'Manuel Silva',h:'manuel',t:'Novo som a caminho. A cultura angolana é única!',ago:'3 h',likes:54,liked:false,cm:[]},
+ {id:3,u:'Diana Manuel',h:'diana',t:'Quem vem ao festival no sábado?',ago:'5 h',likes:31,liked:true,cm:[['Ana Costa','Eu vou!'],['João Pedro','Também.']]}];
+function shell(inner){
+ const l=(v,i,t)=>`<a href="#" data-v="${v}" class="${view===v?'on':''}"><i>${i}</i><span>${t}</span></a>`;
+ $('#app').innerHTML=`<div class="shell"><nav class="side"><div class="logo">${LOGO}<span>BANDA<br>SOCIAL</span></div>${l('home','⌂','Início')}${l('profile','☺','Perfil')}${l('earn','★','Ganha')}${l('settings','⚙','Definições')}<a href="#" data-v="landing"><i>⏻</i><span>Sair</span></a></nav>
+ <main><div class="demo">Pré-visualização com dados de exemplo. Nada é guardado. A versão real liga-se ao Supabase.</div>
+ <input class="field" id="q" placeholder="Pesquisar na Banda Social…" value="${esc(q)}" style="border-radius:999px;margin-bottom:14px">${inner}
+ <div class="foot">© BANDA SOCIAL — Criado por Moraes Costa.</div></main></div>`;
+ const i=$('#q');i.oninput=()=>{q=i.value;view='home';render(true)};
+}
+const card=p=>`<article class="card post" data-id="${p.id}"><header>${av(p.u)}<div><b>${p.u}</b><small>@${p.h} · ${p.ago}</small></div></header><p>${esc(p.t)}</p>
+<footer><button data-a="like" class="${p.liked?'liked':''}">♥ <span>${p.likes}</span></button><button data-a="cm">💬 <span>${p.cm.length}</span></button></footer><div class="cms" hidden></div></article>`;
+let pts=1250,tasks=[['Publicar hoje',10,false],['Comentar 3 publicações',15,false],['Convidar um amigo',50,false]];
+function earn(){
+ shell(`<div class="card"><small>Os teus pontos (exemplo)</small><h1 style="margin:4px 0;font-size:40px;color:var(--cyan)">${pts.toLocaleString('pt-PT')}</h1><small>Carteira Banda</small><br><button class="btn alt sm" disabled style="margin-top:12px;opacity:.5">Levantar (indisponível na pré-visualização)</button></div><div class="card"><h2 style="margin-top:0">Missões de hoje</h2>${tasks.map((t,i)=>`<div class="row" style="padding:8px 0"><div><b>${t[0]}</b><small>+${t[1]} pontos</small></div><button class="btn sm ${t[2]?'alt':''}" data-e="${i}" ${t[2]?'disabled':''} style="margin-left:auto">${t[2]?'Reclamado':'Reclamar'}</button></div>`).join('')}</div><div class="demo">Os pontos são um exemplo. Converter pontos em dinheiro exige um serviço de pagamentos e regras legais, ainda por definir.</div>`);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const t=tasks[b.dataset.e];t[2]=true;pts+=t[1];toast('+'+t[1]+' pontos (exemplo)');earn()});
+function auth(){
+ const reg=view==='register',F='<div class="foot">© BANDA SOCIAL — Criado por Moraes Costa.</div>',D='<div class="demo">Pré-visualização com dados de exemplo. Nenhuma conta é criada.</div>';
+ if(view==='landing'){$('#app').innerHTML=`<div class="hero">${LOGO.replace('width="44" height="44"','width="110" height="110"')}<h1>BANDA SOCIAL</h1><p>Conecta • Partilha • Ganha<br>A rede social que liga Angola ao mundo.</p><div style="margin-top:20px">${D}</div><div class="row"><a class="btn" href="#" data-v="register">Criar conta</a><a class="btn alt" href="#" data-v="login">Iniciar sessão</a></div>${F}</div>`;return}
+ $('#app').innerHTML=`<div class="auth">${D}<form class="card" id="af"><h2 style="margin-top:0">${reg?'Criar conta':'Iniciar sessão'}</h2>${reg?'<label>Nome</label><input required><label>Nome de utilizador</label><input required pattern="[a-zA-Z0-9_]{3,20}" title="3 a 20 letras, números ou _">':''}<label>Email</label><input type="email" required><label>Palavra-passe</label><input type="password" required minlength="8"><p class="err"></p><button class="btn" style="width:100%">${reg?'Criar conta':'Entrar'}</button><p style="text-align:center;color:var(--mut)">${reg?'Já tens conta?':'Sem conta?'} <a href="#" data-v="${reg?'login':'register'}" style="color:var(--cyan)">${reg?'Entrar':'Registar'}</a></p></form>${F}</div>`;
+ $('#af').onsubmit=e=>{e.preventDefault();view='home';render();toast('Exemplo: nenhuma conta foi criada')};
+}
+function render(keep){
+ if(view==='landing'||view==='login'||view==='register')return auth();
+ if(view==='home'){
+  const list=posts.filter(p=>(p.t+p.u).toLowerCase().includes(q.toLowerCase()));
+  shell(`<form class="card" id="pf"><textarea name="c" placeholder="O que estás a pensar?" required></textarea><div class="row" style="margin-top:10px"><small>📷 Foto</small><button class="btn sm" style="margin-left:auto">Publicar</button></div></form><div id="feed">${list.map(card).join('')||'<div class="card">Nenhum resultado.</div>'}</div>`);
+  $('#pf').onsubmit=e=>{e.preventDefault();posts.unshift({id:Date.now(),u:me,h:'moraes',t:e.target.c.value,ago:'agora',likes:0,liked:false,cm:[]});toast('Publicado!');render()};
+ } else if(view==='profile'){
+  shell(`<div class="cover"></div><div class="phead">${av('Ana Costa','xl')}<button class="btn sm ${following?'alt':''}" id="fl">${following?'A seguir':'Seguir'}</button></div>
+  <div style="margin:10px 18px 18px"><h2 style="margin:0">Ana Costa</h2><small>@ana</small><p>Luanda • fotografia e viagens.</p><small>📍 Luanda, Angola</small>
+  <div class="stats" style="margin-top:8px"><span><b>${1204+(following?1:0)}</b> seguidores</span><span><b>310</b> a seguir</span></div></div>${posts.filter(p=>p.h==='ana').map(card).join('')}`);
+  $('#fl').onclick=()=>{following=!following;render()};
+ } else if(view==='earn'){ earn();
+ } else {
+  shell(`<div class="card"><h2 style="margin-top:0">Privacidade</h2><label class="chk"><input type="checkbox" id="pv" ${priv?'checked':''}> Conta privada (só seguidores veem as minhas publicações)</label><label class="chk"><input type="checkbox" checked> Aparecer nos resultados de pesquisa</label></div>`);
+  $('#pv').onchange=e=>{priv=e.target.checked;toast(priv?'Conta privada (exemplo)':'Conta pública (exemplo)')};
+ }
+}
+document.addEventListener('click',e=>{
+ const n=e.target.closest('[data-v]');if(n){e.preventDefault();view=n.dataset.v;return render()}
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const el=b.closest('.post'),p=posts.find(x=>x.id==el.dataset.id);
+ if(b.dataset.a==='like'){p.liked=!p.liked;p.likes+=p.liked?1:-1;b.classList.toggle('liked',p.liked);b.querySelector('span').textContent=p.likes}
+ if(b.dataset.a==='cm'){const box=el.querySelector('.cms');box.hidden=!box.hidden;if(!box.hidden)cm(box,p,b)}
+});
+function cm(box,p,b){
+ box.innerHTML=p.cm.map(c=>`<div class="cm">${av(c[0],'s')}<div><b>${c[0]}</b><br>${esc(c[1])}</div></div>`).join('')+`<form class="cf"><input placeholder="Escreve um comentário…" required><button class="btn sm">Comentar</button></form>`;
+ box.querySelector('form').onsubmit=e=>{e.preventDefault();p.cm.push([me,e.target[0].value]);b.querySelector('span').textContent=p.cm.length;cm(box,p,b)};
+}
+render();
+</script></body></html>
